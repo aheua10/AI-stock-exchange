@@ -1,0 +1,23 @@
+{
+  "name": "@ai-stock-exchange/utils",
+  "version": "0.1.0",
+  "description": "Shared utilities for logging, environment, and tracing",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "pino": "^8.17.0",
+    "pino-http": "^8.6.0",
+    "@opentelemetry/api": "^1.7.0",
+    "@opentelemetry/sdk-node": "^0.45.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.40.0",
+    "@opentelemetry/exporter-otlp-http": "^0.45.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  }
+}
