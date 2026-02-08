@@ -42,7 +42,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       },
     };
 
-    this.logger.error({
+    this.logger.error(`HTTP ${status} - ${message}`, exception instanceof Error ? exception : undefined, {
       status,
       message,
       code,
@@ -52,7 +52,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       userAgent: request.get('User-Agent'),
       correlationId: request.get('x-request-id'),
       stack: exception instanceof Error ? exception.stack : undefined,
-    }, `HTTP ${status} - ${message}`);
+    });
 
     response.status(status).json(errorResponse);
   }

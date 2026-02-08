@@ -4,9 +4,26 @@
   "private": true,
   "description": "Auto-Trading Orchestrator & Services Monorepo",
   "scripts": {
-    "postinstall": "pnpm -r exec prisma generate",
-    "build": "pnpm -r build",
-    "dev": "pnpm -r --parallel dev",
+    "postinstall": "pnpm --filter './services/orchestrator' --filter './services/strategy-svc' --filter './services/portfolio-svc' exec --if-present prisma:generate",
+    "build": "pnpm --filter @ai-stock-exchange/contracts build && pnpm --filter @ai-stock-exchange/utils build && pnpm -r build",
+    "build:packages": "pnpm --filter @ai-stock-exchange/contracts build && pnpm --filter @ai-stock-exchange/utils build",
+    "setup": "node scripts/setup.js || powershell -ExecutionPolicy Bypass -File scripts/setup.ps1 || bash scripts/setup.sh",
+    "setup:ps1": "powershell -ExecutionPolicy Bypass -File scripts/setup.ps1",
+    "setup:sh": "bash scripts/setup.sh",
+    "create-env": "powershell -ExecutionPolicy Bypass -File scripts/create-env-files.ps1 || bash scripts/create-env-files.sh || node scripts/create-env-files.js",
+    "check-services": "node scripts/check-services.js",
+    "fix-all": "node fix-all.js",
+    "setup-all": "node setup-all-services.js",
+    "verify": "node verify-services.js",
+    "fix-prisma": "node fix-prisma-types.js",
+    "dev": "pnpm build:packages && pnpm -r --parallel dev",
+    "web:dev": "pnpm --filter @ai-stock-exchange/web dev",
+    "web:start": "pnpm --filter @ai-stock-exchange/web start",
+    "dev:all": "concurrently \"pnpm --filter @ai-stock-exchange/orchestrator dev\" \"pnpm --filter @ai-stock-exchange/strategy-svc dev\" \"pnpm --filter @ai-stock-exchange/executor-svc dev\" \"pnpm --filter @ai-stock-exchange/marketdata-svc dev\" \"pnpm --filter @ai-stock-exchange/portfolio-svc dev\" \"pnpm --filter @ai-stock-exchange/web dev\"",
+    "dev:orchestrator": "cd services/orchestrator && pnpm dev",
+    "start:all": "powershell -ExecutionPolicy Bypass -File scripts/start-all.ps1",
+    "stop:all": "powershell -ExecutionPolicy Bypass -File scripts/stop-all-services.ps1",
+    "start:windows": "powershell -ExecutionPolicy Bypass -File scripts/start-all.ps1",
     "lint": "pnpm -r lint",
     "test": "pnpm -r test",
     "test:e2e": "pnpm -r test:e2e",
@@ -18,6 +35,7 @@
     "@types/node": "^20.10.0",
     "@typescript-eslint/eslint-plugin": "^6.13.0",
     "@typescript-eslint/parser": "^6.13.0",
+    "concurrently": "^8.2.2",
     "eslint": "^8.54.0",
     "eslint-config-prettier": "^9.0.0",
     "eslint-plugin-prettier": "^5.0.1",
@@ -30,5 +48,14 @@
     "node": ">=20.0.0",
     "pnpm": ">=8.0.0"
   },
-  "packageManager": "pnpm@8.15.0"
+  "packageManager": "pnpm@8.15.0",
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  }
 }

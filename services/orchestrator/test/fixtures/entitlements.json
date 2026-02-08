@@ -1,0 +1,6 @@
+[
+  { "userId": "admin-1", "plan": "enterprise", "active": true },
+  { "userId": "trader-pro-1", "plan": "pro", "active": true },
+  { "userId": "trader-free-1", "plan": "free", "active": true }
+]
+

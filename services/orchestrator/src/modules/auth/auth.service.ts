@@ -2,7 +2,6 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { readFileSync } from 'fs';
-import { join } from 'path';
 import * as bcrypt from 'bcrypt';
 import { UsersService } from '../users/users.service';
 import { LoginDto, JwtPayloadDto } from '@ai-stock-exchange/contracts';
@@ -43,8 +42,6 @@ export class AuthService {
       sub: user.id,
       email: user.email,
       role: user.role,
-      iat: Math.floor(Date.now() / 1000),
-      exp: Math.floor(Date.now() / 1000) + this.getExpirationTime(),
       aud: this.configService.get<string>('JWT_AUDIENCE', 'trading-app'),
       iss: this.configService.get<string>('JWT_ISSUER', 'orchestrator'),
     };
@@ -77,7 +74,7 @@ export class AuthService {
     };
   }
 
-  private getExpirationTime(): number {
+  getExpirationTime(): number {
     const expiresIn = this.configService.get<string>('JWT_EXPIRES_IN', '12h');
     
     if (expiresIn.endsWith('h')) {

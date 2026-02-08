@@ -1,4 +1,4 @@
-import { Injectable, CanActivate, ExecutionContext, TooManyRequestsException } from '@nestjs/common';
+import { Injectable, CanActivate, ExecutionContext, HttpException, HttpStatus } from '@nestjs/common';
 import { RedisService } from '../../infra/redis.service';
 
 @Injectable()
@@ -24,7 +24,13 @@ export class ThrottleGuard implements CanActivate {
     }
     
     if (current > limit) {
-      throw new TooManyRequestsException('Rate limit exceeded');
+      throw new HttpException(
+        {
+          code: 'RATE_LIMITED',
+          message: 'Rate limit exceeded',
+        },
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
     }
     
     return true;

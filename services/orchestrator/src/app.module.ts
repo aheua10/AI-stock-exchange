@@ -12,6 +12,9 @@ import { RedisModule } from './infra/redis.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { PaymentsModule } from './modules/payments/payments.module';
+import { StrategiesModule } from './modules/strategies/strategies.module';
+import { OrdersModule } from './modules/orders/orders.module';
+import { MarketDataModule } from './modules/marketdata/marketdata.module';
 
 // Common layer
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
@@ -45,6 +48,9 @@ import { loadEnv, initializeTracing } from '@ai-stock-exchange/utils';
     AuthModule,
     UsersModule,
     PaymentsModule,
+    StrategiesModule,
+    OrdersModule,
+    MarketDataModule,
   ],
   controllers: [AppController],
   providers: [

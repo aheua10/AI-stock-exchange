@@ -1,0 +1,6 @@
+[
+  { "id": "admin-1", "email": "admin@example.com", "role": "admin", "plan": "enterprise" },
+  { "id": "trader-pro-1", "email": "pro@example.com", "role": "trader", "plan": "pro" },
+  { "id": "trader-free-1", "email": "free@example.com", "role": "trader", "plan": "free" }
+]
+

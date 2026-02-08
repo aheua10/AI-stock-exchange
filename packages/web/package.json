@@ -1,0 +1,52 @@
+{
+  "name": "@ai-stock-exchange/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Admin + trader UI for AI Stock Exchange",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@chakra-ui/react": "2.8.2",
+    "@emotion/react": "11.13.0",
+    "@emotion/styled": "11.13.0",
+    "@hookform/resolvers": "3.9.0",
+    "@tanstack/react-query": "5.55.0",
+    "@tanstack/react-query-devtools": "5.55.0",
+    "clsx": "2.1.1",
+    "framer-motion": "11.0.23",
+    "next": "14.2.5",
+    "next-themes": "0.3.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-hook-form": "7.52.1",
+    "zod": "3.23.8",
+    "zustand": "4.5.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.45.3",
+    "@testing-library/jest-dom": "6.4.1",
+    "@testing-library/react": "14.3.1",
+    "@testing-library/user-event": "14.5.2",
+    "@types/jest": "29.5.11",
+    "@types/node": "20.12.12",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "@typescript-eslint/eslint-plugin": "^8.50.1",
+    "@typescript-eslint/parser": "^8.50.1",
+    "autoprefixer": "10.4.19",
+    "identity-obj-proxy": "3.0.0",
+    "jest": "29.7.0",
+    "jest-environment-jsdom": "29.7.0",
+    "postcss": "8.4.38",
+    "tailwindcss": "3.4.4",
+    "ts-jest": "29.1.2",
+    "typescript": "5.4.5"
+  }
+}

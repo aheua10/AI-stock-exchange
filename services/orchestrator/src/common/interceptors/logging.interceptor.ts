@@ -27,7 +27,7 @@ export class LoggingInterceptor implements NestInterceptor {
           const contentLength = response.get('content-length');
           const duration = Date.now() - startTime;
 
-          this.logger.info({
+          this.logger.log(`${method} ${url} ${statusCode} - ${duration}ms`, {
             method,
             url,
             statusCode,
@@ -36,13 +36,13 @@ export class LoggingInterceptor implements NestInterceptor {
             ip,
             userAgent,
             correlationId,
-          }, `${method} ${url} ${statusCode} - ${duration}ms`);
+          });
         },
         error: (error) => {
           const { statusCode } = response;
           const duration = Date.now() - startTime;
 
-          this.logger.error({
+          this.logger.error(`${method} ${url} ${statusCode} - ${duration}ms - ERROR`, error, {
             method,
             url,
             statusCode,
@@ -50,9 +50,7 @@ export class LoggingInterceptor implements NestInterceptor {
             ip,
             userAgent,
             correlationId,
-            error: error.message,
-            stack: error.stack,
-          }, `${method} ${url} ${statusCode} - ${duration}ms - ERROR`);
+          });
         },
       }),
     );

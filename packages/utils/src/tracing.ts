@@ -3,25 +3,33 @@ import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentation
 import { OTLPTraceExporter } from '@opentelemetry/exporter-otlp-http';
 
 export function initializeTracing(serviceName: string, otlpEndpoint?: string) {
-  const traceExporter = otlpEndpoint
-    ? new OTLPTraceExporter({
-        url: `${otlpEndpoint}/v1/traces`,
-      })
-    : undefined;
+  try {
+    const traceExporter = otlpEndpoint
+      ? new OTLPTraceExporter({
+          url: `${otlpEndpoint}/v1/traces`,
+        })
+      : undefined;
 
-  const sdk = new NodeSDK({
-    serviceName,
-    traceExporter,
-    instrumentations: [
-      getNodeAutoInstrumentations({
-        '@opentelemetry/instrumentation-fs': {
-          enabled: false,
-        },
-      }),
-    ],
-  });
+    const sdk = new NodeSDK({
+      serviceName,
+      traceExporter: traceExporter as any, // Type assertion to handle version incompatibility
+      instrumentations: [
+        getNodeAutoInstrumentations({
+          '@opentelemetry/instrumentation-fs': {
+            enabled: false,
+          },
+        }),
+      ],
+    });
 
-  sdk.start();
+    sdk.start();
 
-  return sdk;
+    return sdk;
+  } catch (error) {
+    // Gracefully handle tracing initialization errors
+    // Tracing is optional, so we don't want to crash the app
+    console.warn('Failed to initialize OpenTelemetry tracing:', error);
+    console.warn('Tracing will be disabled. This is not critical for application functionality.');
+    return null;
+  }
 }

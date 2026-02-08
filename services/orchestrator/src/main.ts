@@ -1,11 +1,11 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 import { setupSwagger } from './swagger';
 import { loadEnv } from '@ai-stock-exchange/utils';
 import { generateJwtKeys } from './modules/auth/keys/generate-keys';
 import { existsSync } from 'fs';
 import { join } from 'path';
+import cookieParser from 'cookie-parser';
 
 async function bootstrap() {
   // Load environment variables
@@ -20,12 +20,10 @@ async function bootstrap() {
 
   const app = await NestFactory.create(AppModule);
 
-  // Global validation pipe
-  app.useGlobalPipes(new ValidationPipe({
-    transform: true,
-    whitelist: true,
-    forbidNonWhitelisted: true,
-  }));
+  // Attach cookie parser so JWT can be read from secure cookies
+  app.use(cookieParser());
+
+  // Note: Validation is handled by ZodValidationPipe on individual endpoints
 
   // Enable CORS
   app.enableCors({

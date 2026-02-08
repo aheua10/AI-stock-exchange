@@ -6,9 +6,9 @@ const envSchema = z.object({
   PORT: z.string().transform(Number).default('3000'),
   
   // Database
-  DATABASE_URL: z.string(),
+  DATABASE_URL: z.string().optional(),
   PGHOST: z.string().default('localhost'),
-  PGPORT: z.string().transform(Number).default('5432'),
+  PGPORT: z.string().transform(Number).default('5433'),
   PGUSER: z.string().default('trader'),
   PGPASSWORD: z.string().default('trader'),
   PGDATABASE: z.string().default('trader'),
